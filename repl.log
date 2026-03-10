@@ -1,0 +1,7 @@
+
+> repl_pokedex@1.0.0 dev
+> npx tsc && node dist/main.js
+
+Hello! > Your command was: charmander
+Hello! > Your command was: pikachu
+Hello! > 
