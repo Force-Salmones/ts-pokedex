@@ -1,6 +1,4 @@
-import { createInterface } from 'node:readline';
-import { stdin, stdout } from 'node:process';
-import { CLICommand, getCommands } from "./CLICommand.js";
+import { getCommands, State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
     return input.toLowerCase()
@@ -9,20 +7,17 @@ export function cleanInput(input: string): string[] {
         .filter((e) => e !== "");
 };
 
-export function startREPL(): void{
-    const rl = createInterface({
-        input: stdin,
-        output: stdout,
-        prompt: "Hello! > ",
-    });
+export function startREPL(state: State): void{
+    const rl = state.readLine;
+    const commands = state.commands;
 
     rl.prompt();
 
     rl.on('line', (line) => {
         const cleanedInput = cleanInput(line);
         if (cleanedInput.length !== 0){
-            if (cleanedInput[0] in getCommands()){
-                getCommands()[cleanedInput[0]].callback(getCommands());
+            if (cleanedInput[0] in commands){
+                commands[cleanedInput[0]].callback(state);
             } else {
                 console.log("Unknown command");
             }
