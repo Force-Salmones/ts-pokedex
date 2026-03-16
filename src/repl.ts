@@ -7,7 +7,7 @@ export function cleanInput(input: string): string[] {
         .filter((e) => e !== "");
 };
 
-export function startREPL(state: State): void{
+export async function startREPL(state: State): Promise<void>{
     const rl = state.readLine;
     const commands = state.commands;
 

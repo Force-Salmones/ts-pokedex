@@ -2,16 +2,22 @@ import { stdin, stdout } from "process";
 import { createInterface, type Interface } from "readline";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
+import { PokeAPI } from "./pokeapi.js";
+import { commandMap } from "./command_map.js";
+import { commandMapb } from "./command_mapb.js";
 
 export type CLICommand = {
     name: string;
     description: string;
-    callback: (state: State) => void;
+    callback: (state: State) => Promise<void>;
 }
 
 export type State = {
     readLine: Interface,
     commands: Record<string, CLICommand>,
+    api: PokeAPI,
+    prevLocationsURL: string | null,
+    nextLocationsURL: string | null,
 }
 
 export function getCommands(): Record<string, CLICommand>{
@@ -26,6 +32,16 @@ export function getCommands(): Record<string, CLICommand>{
             description: "Displays a help message",
             callback: commandHelp,
         },
+        map:{
+            name: "map",
+            description: "Displays the names of 20 location areas in the Pokemon world.",
+            callback: commandMap,
+        },
+        mapb:{
+            name: "mapb",
+            description: "Displays the names of 20 location areas in the Pokemon world.",
+            callback: commandMapb,
+        },
     }
 }
 
@@ -38,6 +54,9 @@ export function initState(): State{
     
     return {
         readLine: rl, 
-        commands: getCommands()
+        commands: getCommands(),
+        api: new PokeAPI,
+        prevLocationsURL: null,
+        nextLocationsURL: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20"
     };
 }
