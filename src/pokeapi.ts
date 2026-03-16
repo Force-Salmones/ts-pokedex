@@ -21,10 +21,22 @@ export class PokeAPI{
     }
 
     async fetchLocation(locationName: string){
-        const res = await fetch(`https://pokeapi.co/api/v2/location-area/${locationName}/`, {
+        const pageURL = `https://pokeapi.co/api/v2/location-area/${locationName}/`;
+
+        if (this.#cache.get(pageURL) !== undefined){
+          return this.#cache.get(pageURL)!;
+        } 
+        const res = await fetch(pageURL, {
             method: "GET",
         });
-        return res;
+        if (!res.ok){
+          console.log("Invalid location name!");
+          return null;
+        }
+        const resToBeCached = await res.json();
+        this.#cache.add(pageURL,resToBeCached);
+
+        return resToBeCached;
     }
 
 }

@@ -17,7 +17,7 @@ export async function startREPL(state: State): Promise<void>{
         const cleanedInput = cleanInput(line);
         if (cleanedInput.length !== 0){
             if (cleanedInput[0] in commands){
-                commands[cleanedInput[0]].callback(state);
+                commands[cleanedInput[0]].callback(state,...cleanedInput.slice(1));
             } else {
                 console.log("Unknown command");
             }
