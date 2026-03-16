@@ -1,5 +1,4 @@
 import { State } from "./state.js";
-import { PokeAPI } from "./pokeapi.js";
 
 export async function commandExplore(state: State, ...args: string[]){
     const api = state.api;

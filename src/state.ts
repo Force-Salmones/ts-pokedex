@@ -2,10 +2,12 @@ import { stdin, stdout } from "process";
 import { createInterface, type Interface } from "readline";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, Pokemon } from "./pokeapi.js";
 import { commandMap } from "./command_map.js";
 import { commandMapb } from "./command_mapb.js";
 import { commandExplore } from "./command_explore.js";
+import { commandCatch } from "./command_catch.js";
+import { commandInspect } from "./command_inspect.js";
 
 export type CLICommand = {
     name: string;
@@ -19,6 +21,7 @@ export type State = {
     api: PokeAPI,
     prevLocationsURL: string | null,
     nextLocationsURL: string | null,
+    pokedex: Record<string, Pokemon>,
 }
 
 export function getCommands(): Record<string, CLICommand>{
@@ -48,6 +51,16 @@ export function getCommands(): Record<string, CLICommand>{
             description: "Displays the names of all pokemon found in a given location.",
             callback: commandExplore,
         },
+        catch:{
+            name: "catch",
+            description: "Attempt to catch a pokemon and add it to your pokedex.",
+            callback: commandCatch,
+        },
+        inspect:{
+            name: "inspect",
+            description: "See information about a pokemon you've caught.",
+            callback: commandInspect,
+        },
     }
 }
 
@@ -63,6 +76,7 @@ export function initState(): State{
         commands: getCommands(),
         api: new PokeAPI,
         prevLocationsURL: null,
-        nextLocationsURL: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20"
+        nextLocationsURL: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20",
+        pokedex: {},
     };
 }
